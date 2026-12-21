@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>여의도·홍대입구·강남 전통찻집 상권 비교</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/webfontworld/gmarket/GmarketSans.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --ink: #15131a; --lilac: #ddd6ff; --white: #fff; --pink: #ff4f9a; --lime: #d2ff4d; --mute: #5d5870;
+    --bw: 2.5px; --shadow: 5px 5px 0 var(--ink);
+    --display: "GmarketSans", "Pretendard Variable", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--lilac); color: var(--ink); font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 40px 20px 80px; }
+  header { position: relative; }
+  header h1 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(28px, 4.6vw, 48px); letter-spacing: -0.045em; line-height: 1.18; max-width: 11em; }
+  header p { margin: 14px 0 0; color: var(--mute); max-width: 44em; font-size: 15px; font-weight: 500; }
+  .back { display: inline-block; margin-bottom: 16px; font-size: 13.5px; font-weight: 800; color: var(--ink); text-decoration: none; background: var(--white); border: var(--bw) solid var(--ink); border-radius: 999px; padding: 5px 12px; box-shadow: 2px 2px 0 var(--ink); }
+  .back:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+  .sticker { position: absolute; top: 18px; right: 4%; transform: rotate(8deg); background: var(--pink); color: #fff; border: var(--bw) solid var(--ink); border-radius: 999px; box-shadow: 4px 4px 0 var(--ink); font-family: var(--display); font-weight: 700; font-size: 22px; padding: 12px 20px 13px; text-align: center; line-height: 1.15; animation: stick .6s cubic-bezier(.3,1.6,.5,1) both; }
+  .sticker small { display: block; font-family: "Pretendard Variable", sans-serif; font-size: 12px; font-weight: 800; }
+  @keyframes stick { from { opacity: 0; transform: rotate(-14deg) scale(1.6); } to { opacity: 1; transform: rotate(8deg); } }
+
+  .summary { margin-top: 24px; padding: 16px 20px; background: var(--white); border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); font-size: 16px; line-height: 1.65; max-width: 52em; font-weight: 600; }
+  .summary b { background: var(--lime); padding: 0 4px; border-radius: 4px; }
+  .warn { margin-top: 18px; padding: 12px 16px; background: var(--lime); border: var(--bw) solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); font-size: 13.5px; font-weight: 700; max-width: 52em; transform: rotate(-.6deg); }
+  h2 { margin: 52px 0 14px; font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -0.04em; }
+  .sub { margin: -6px 0 14px; color: var(--mute); font-size: 13.5px; font-weight: 500; max-width: 52em; }
+
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 34px; }
+  .kpi { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 18px; padding: 0 0 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .kpi h3 { margin: 0; padding: 10px 20px; background: var(--c); color: #fff; font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: -0.03em; border-bottom: var(--bw) solid var(--ink); }
+  .kpi .num { margin: 14px 20px 0; font-family: var(--display); font-size: 58px; font-weight: 700; letter-spacing: -0.06em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .kpi .num small { font-size: 20px; margin-left: 3px; letter-spacing: -0.03em; }
+  .kpi .lbl { margin: 4px 20px 0; color: var(--mute); font-size: 13px; font-weight: 700; }
+  .kpi hr { border: 0; border-top: 2px dashed var(--ink); margin: 14px 20px; }
+  .kpi .row { margin: 4px 20px 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .kpi .row span { color: var(--mute); margin-right: 6px; font-weight: 700; }
+  .kpi .meta { margin: 10px 20px 0; font-size: 12px; color: var(--mute); font-weight: 500; }
+
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tabs button { all: unset; box-sizing: border-box; cursor: pointer; padding: 7px 15px; border-radius: 999px; background: var(--white); border: var(--bw) solid var(--ink); font-weight: 800; font-size: 14px; box-shadow: 2px 2px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
+  .tabs button:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+  .tabs button:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+  .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--lime); }
+  .tabs button:focus-visible, a:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+  #map { height: 480px; border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .pin { background: var(--c); color: #fff; font-weight: 800; font-size: 12.5px; padding: 5px 11px 6px; border-radius: 999px; border: var(--bw) solid var(--ink); box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; cursor: pointer; }
+  .pin:hover { transform: translate(-1px, -1px) rotate(-2deg); }
+  .center { padding: 5px 11px 6px; border-radius: 8px; background: var(--ink); color: var(--lime); font-family: var(--display); font-weight: 700; font-size: 13px; border: var(--bw) solid var(--ink); white-space: nowrap; }
+  .pop-card { background: #fff; border: var(--bw) solid var(--ink); border-radius: 14px; padding: 10px 14px; box-shadow: 4px 4px 0 var(--ink); font-size: 13px; font-weight: 600; min-width: 190px; border-left: 10px solid var(--c); }
+  .pop-card b { display: block; font-size: 15px; font-family: var(--display); }
+  .pop-card a { color: var(--ink); font-weight: 800; background: var(--lime); padding: 1px 6px; border-radius: 4px; text-decoration: none; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .card { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 18px; padding: 18px 18px 14px; box-shadow: var(--shadow); }
+  .card h3 { margin: 0 0 2px; font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: -0.03em; }
+  .card p { margin: 0 0 10px; font-size: 12.5px; color: var(--mute); font-weight: 600; }
+  .chartbox { position: relative; height: 230px; }
+  .card.wide { grid-column: 1 / -1; }
+
+  .tablewrap { overflow-x: auto; border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); background: var(--white); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-weight: 600; }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 2px solid var(--ink); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { background: var(--lime); font-size: 13px; font-weight: 800; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td a { color: var(--ink); font-weight: 800; background: var(--lilac); padding: 1px 8px; border-radius: 6px; border: 2px solid var(--ink); text-decoration: none; }
+  td a:hover { background: var(--lime); }
+  button.rv { font: inherit; font-weight: 800; color: var(--ink); background: var(--lime); padding: 1px 8px; border-radius: 6px; border: 2px solid var(--ink); cursor: pointer; }
+  button.rv:hover { background: var(--lilac); }
+  .pop-card button.rv { margin-left: 6px; }
+  #rvModal { position: fixed; inset: 0; background: #15131acc; display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
+  #rvModal.on { display: flex; }
+  .rvbox { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); width: min(960px, 100%); padding: 14px; }
+  .rvhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: 800; }
+  #rvView { position: relative; height: min(60vh, 520px); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: #eceef4; }
+  #rvMsg { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-weight: 800; text-align: center; padding: 20px; }
+  .notes { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); padding: 20px 24px 20px 42px; font-size: 14px; font-weight: 500; color: #2c2838; }
+  .notes li { margin: 7px 0; }
+  .err { padding: 16px; background: var(--white); border: var(--bw) solid var(--ink); border-radius: 12px; font-weight: 800; }
+  @media (max-width: 860px) { .kpis, .grid { grid-template-columns: 1fr; } #map { height: 380px; } .sticker { position: static; display: inline-block; margin-top: 14px; transform: rotate(-3deg); } }
+  @media (prefers-reduced-motion: reduce) { .sticker { animation: none; } .tabs button, .back, .pin { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="cafe-compare.html">← 카페 전체 비교 보기</a>
+    <h1>여의도역·홍대입구역·강남역<br>전통찻집 상권 비교</h1>
+    <p>카카오가 "전통찻집"으로 분류한 카페만 골라, 세 역 반경 500m 안의 수와 위치를 비교했어요. 혼잡도는 같은 지점의 실시간 조회값이에요.</p>
+    <div class="sticker" id="sticker" aria-hidden="true"></div>
+    <div class="summary" id="summary">자료를 불러오고 있어요</div>
+    <div class="warn">전통찻집은 세 곳을 합쳐도 8곳이라 표본이 아주 작아요. 한 곳이 늘거나 줄면 순위가 바뀔 수 있어서, 차이를 상권의 성격으로 단정하기는 어려워요.</div>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="역별 요약"></section>
+
+  <h2>지도로 보기</h2>
+  <p class="sub">전통찻집으로 조회된 곳을 모두 찍었어요. 번호를 누르면 이름과 거리가 나와요.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="지도에서 볼 역"></div>
+  <div id="map" role="application" aria-label="세 역 주변 전통찻집 지도"></div>
+
+  <h2>차트로 비교</h2>
+  <div class="grid">
+    <div class="card"><h3>반경 500m 전통찻집 수 (역별 비율)</h3><p>카카오 분류 "전통찻집" 전체에서 각 역이 차지하는 몫</p><div class="chartbox"><canvas id="c1"></canvas></div></div>
+    <div class="card"><h3>전체 카페 중 전통찻집 비중 (계산값)</h3><p>전통찻집 수 ÷ 같은 반경의 카페 전체 수</p><div class="chartbox"><canvas id="c2"></canvas></div></div>
+    <div class="card wide"><h3>역에서 각 전통찻집까지 거리</h3><p>점 하나가 전통찻집 한 곳이에요. 왼쪽일수록 역에 가까워요</p><div class="chartbox" style="height:200px"><canvas id="c3"></canvas></div></div>
+  </div>
+
+  <h2>조회된 전통찻집 목록</h2>
+  <div id="listBox"></div>
+
+  <h2>자료와 한계</h2>
+  <ul class="notes" id="notes"></ul>
+</div>
+
+<div id="rvModal" role="dialog" aria-modal="true" aria-label="로드뷰">
+  <div class="rvbox"><div class="rvhead"><span id="rvTitle"></span><button type="button" class="rv" id="rvClose">닫기</button></div>
+  <div id="rvView"><div id="rvMsg"></div></div></div>
+</div>
+
+<script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=5475ff685871d49a9b7379fc8a61b1ec"></script>
+<script>
+var COLORS = { yeouido: '#3d5afe', hongdae: '#ff4f9a', gangnam: '#12b886' };
+var LEVELS = ['여유', '보통', '약간 붐빔', '붐빔'];
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function nf(n) { return Number(n).toLocaleString('ko-KR'); }
+function man(n) { n = Number(n); return n >= 10000 ? (n / 10000).toFixed(n % 10000 ? 1 : 0).replace(/\.0$/, '') + '만' : nf(n); }
+function getJson(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); }).then(function (t) { return JSON.parse(t.replace(/^\uFEFF/, '')); }); }
+
+Promise.all([
+  getJson('cafe-data/tea.json'), getJson('cafe-data/cafes.json'),
+  getJson('cafe-data/density-yeouido.json'), getJson('cafe-data/density-hongdae.json'), getJson('cafe-data/density-gangnam.json')
+]).then(function (r) {
+  var dens = { yeouido: r[2], hongdae: r[3], gangnam: r[4] };
+  var all = {}; r[1].stations.forEach(function (s) { all[s.id] = s.totalCount; });
+  var S = r[0].stations;
+  S.forEach(function (s) {
+    s.color = COLORS[s.id]; s.d = dens[s.id]; s.allCafes = all[s.id];
+    s.share = s.count / s.allCafes * 100;
+    s.nearest = s.places.length ? s.places[0].distance : null;
+  });
+  render(r[0], S);
+}).catch(function (e) {
+  document.getElementById('summary').outerHTML = '<div class="err">자료를 읽지 못했어요 (' + esc(e.message) + '). http://localhost:5500 으로 열었는지 확인해 주세요.</div>';
+});
+
+function render(meta, S) {
+  var by = {}; S.forEach(function (s) { by[s.id] = s; });
+  var top = S.slice().sort(function (a, b) { return b.count - a.count; });
+  document.getElementById('summary').innerHTML =
+    '전통찻집은 <b>' + top[0].label + ' ' + top[0].count + '곳</b>, <b>' + top[1].label + ' ' + top[1].count + '곳</b>, <b>' + top[2].label + ' ' + top[2].count + '곳</b> 순이에요. ' +
+    '카페 전체에서 차지하는 비중은 ' + S.map(function (s) { return s.label + ' ' + s.share.toFixed(1) + '%'; }).join(', ') + '예요. ' +
+    '가장 가까운 전통찻집은 ' + S.filter(function (s) { return s.nearest != null; }).sort(function (a, b) { return a.nearest - b.nearest; }).map(function (s) { return s.label + ' ' + s.nearest + 'm'; }).join(', ') + '였어요.';
+
+  document.getElementById('kpis').innerHTML = S.map(function (s) {
+    return '<article class="kpi" style="--c:' + s.color + '"><h3>' + esc(s.label) + '</h3>' +
+      '<div class="num">' + s.count + '<small>곳</small></div><div class="lbl">반경 500m 전통찻집</div><hr>' +
+      '<div class="row"><span>전체 카페 대비</span>' + s.share.toFixed(1) + '% (' + nf(s.allCafes) + '곳 중)</div>' +
+      '<div class="row"><span>가장 가까운 곳</span>' + (s.nearest != null ? s.nearest + 'm' : '없음') + '</div>' +
+      '<div class="row"><span>혼잡도</span>' + esc(s.d.congestion_level) + ' · 추정 ' + man(s.d.population_min) + '~' + man(s.d.population_max) + '명</div>' +
+      '<div class="meta">혼잡도 지점: ' + esc(s.d.area) + (s.id === 'yeouido' ? ' (역이 아닌 여의도 권역)' : '') + ' · ' + esc(s.d.as_of) + ' 기준</div></article>';
+  }).join('');
+
+  document.getElementById('listBox').innerHTML = '<div class="tablewrap"><table><thead><tr><th>역</th><th>상호명</th><th>거리</th><th>주소</th><th>카카오맵</th><th>로드뷰</th></tr></thead><tbody>' +
+    S.map(function (s) {
+      return s.places.map(function (p, i) {
+        return '<tr><td><b style="color:' + s.color + '">' + (i === 0 ? esc(s.label) : '') + '</b></td><td>' + esc(p.name) + '</td><td class="n">' + p.distance + 'm</td><td>' + esc(p.address) + '</td><td><a href="' + esc(p.url) + '" target="_blank" rel="noopener">보기</a></td><td><button type="button" class="rv" data-x="' + p.x + '" data-y="' + p.y + '" data-name="' + esc(p.name) + '">로드뷰</button></td></tr>';
+      }).join('');
+    }).join('') + '</tbody></table></div>';
+
+  var cross = S.map(function (s) { return s.label + ' ' + s.crossCheck.knownInNearest45 + '곳 중 누락 ' + s.crossCheck.missing + '곳'; }).join(', ');
+  document.getElementById('notes').innerHTML =
+    '<li><b>전통찻집 기준</b>: 카카오 장소 분류가 "음식점 > 카페 > 전통찻집"인 곳만 셌어요. 이름이나 분류에 다른 표기를 쓰는 찻집은 빠졌을 수 있어서, 실제보다 적을 수 있는 최소 값이에요.</li>' +
+    '<li><b>조회 방법</b>: 카페(CE7) 안에서 "전통찻집"·"전통차" 키워드로 반경 500m를 검색하고, 분류가 전통찻집인 곳만 남겼어요. 앞서 조회한 가까운 45곳 목록과 맞춰 봤을 때 (' + esc(cross) + ') 빠진 곳은 없었어요.</li>' +
+    '<li><b>전체 카페 수</b>는 이전 조회값(여의도 139, 홍대입구 406, 강남 223곳)이에요. 비중은 두 조회값으로 계산한 값이에요.</li>' +
+    '<li><b>혼잡도·추정 인구</b>: 서울 실시간 도시데이터(통신 신호 추계, 약 15분 전 값)로 조회 시점 한 번의 값이에요. 여의도는 역이 아니라 권역 단위라 다른 두 곳과 같은 크기의 지역이 아니에요.</li>' +
+    '<li>매출·방문객·임대료는 조회하지 못해서 넣지 않았어요. 조회 시각 ' + esc(meta.queriedAt.slice(0, 16).replace('T', ' ')) + ' (UTC).</li>';
+
+  var total = S.reduce(function (a, s) { return a + s.count; }, 0);
+  document.getElementById('sticker').innerHTML = '세 역 합쳐<br>' + total + '곳<small>전통찻집</small>';
+  drawCharts(S); drawMap(S);
+}
+
+function drawCharts(S) {
+  Chart.defaults.font.family = '"Pretendard Variable", Pretendard, sans-serif'; Chart.defaults.font.size = 12; Chart.defaults.font.weight = 700; Chart.defaults.color = '#15131a'; Chart.defaults.borderColor = '#15131a33';
+  var labels = S.map(function (s) { return s.label; }), colors = S.map(function (s) { return s.color; });
+  function bar(id, data, fmt, step) {
+    new Chart(document.getElementById(id), { type: 'bar',
+      data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderColor: '#15131a', borderWidth: 2.5, borderRadius: 10, maxBarThickness: 64 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return fmt(c.raw); } } } },
+        scales: { y: { beginAtZero: true, ticks: step ? { stepSize: step } : {}, grid: { color: '#15131a22' } }, x: { grid: { display: false } } } } });
+  }
+  var tot = S.reduce(function (a, s) { return a + s.count; }, 0);
+  new Chart(document.getElementById('c1'), { type: 'pie',
+    data: { labels: labels, datasets: [{ data: S.map(function (s) { return s.count; }), backgroundColor: colors, borderColor: '#15131a', borderWidth: 2.5 }] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'right', labels: { generateLabels: function (ch) { return ch.data.labels.map(function (l, i) { var v = ch.data.datasets[0].data[i]; return { text: l + ' ' + v + '곳 (' + (tot ? Math.round(v / tot * 100) : 0) + '%)', fillStyle: colors[i], strokeStyle: '#15131a', lineWidth: 2, index: i }; }); } } },
+        tooltip: { callbacks: { label: function (c) { return c.label + ' ' + c.raw + '곳 (' + (tot ? Math.round(c.raw / tot * 100) : 0) + '%)'; } } } } } });
+  bar('c2', S.map(function (s) { return +s.share.toFixed(2); }), function (v) { return v + '%'; });
+
+  new Chart(document.getElementById('c3'), { type: 'scatter',
+    data: { datasets: S.map(function (s, i) { return { label: s.label, backgroundColor: s.color, borderColor: '#15131a', borderWidth: 2.5, pointRadius: 9, pointHoverRadius: 11,
+      data: s.places.map(function (p) { return { x: p.distance, y: i, name: p.name }; }) }; }) },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return c.raw.name + ' · ' + c.raw.x + 'm'; } } } },
+      scales: { x: { min: 0, max: 500, title: { display: true, text: '역에서의 거리 (m)' }, grid: { color: '#eceef4' } },
+        y: { min: -1, max: S.length, reverse: true, ticks: { stepSize: 1, callback: function (v) { return S[v] ? S[v].label : ''; } }, grid: { color: '#eceef4' } } } } });
+}
+
+var rvObj = null, rvClient = null;
+function openRoadview(name, x, y) {
+  var modal = document.getElementById('rvModal'), box = document.getElementById('rvView'), msg = document.getElementById('rvMsg');
+  document.getElementById('rvTitle').textContent = name + ' 로드뷰';
+  modal.classList.add('on'); msg.style.display = 'none';
+  var pos = new kakao.maps.LatLng(y, x);
+  if (!rvObj) { rvObj = new kakao.maps.Roadview(box); rvClient = new kakao.maps.RoadviewClient(); }
+  rvClient.getNearestPanoId(pos, 60, function (id) {
+    if (id == null) { msg.textContent = '이 위치 근처(60m)에는 로드뷰가 없어요.'; msg.style.display = 'flex'; return; }
+    rvObj.setPanoId(id, pos);
+    setTimeout(function () { rvObj.relayout(); }, 50);
+  });
+}
+document.getElementById('rvClose').addEventListener('click', function () { document.getElementById('rvModal').classList.remove('on'); });
+document.getElementById('rvModal').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.getElementById('rvModal').classList.remove('on'); });
+document.getElementById('listBox').addEventListener('click', function (e) {
+  var b = e.target.closest('button.rv'); if (b) openRoadview(b.dataset.name, +b.dataset.x, +b.dataset.y);
+});
+
+function drawMap(S) {
+  var map = new kakao.maps.Map(document.getElementById('map'), { center: new kakao.maps.LatLng(37.52, 126.95), level: 9 });
+  var pop = null, groups = {};
+  S.forEach(function (s) {
+    var c = new kakao.maps.LatLng(s.center.y, s.center.x);
+    var circle = new kakao.maps.Circle({ center: c, radius: 500, strokeWeight: 2, strokeColor: s.color, strokeOpacity: .9, fillColor: s.color, fillOpacity: .08 });
+    var cen = document.createElement('div'); cen.className = 'center'; cen.textContent = s.label;
+    var cenOv = new kakao.maps.CustomOverlay({ position: c, content: cen, yAnchor: 1.4, zIndex: 3 });
+    var pins = s.places.map(function (p, i) {
+      var el = document.createElement('div'); el.className = 'pin'; el.style.setProperty('--c', s.color); el.textContent = (i + 1) + ' ' + p.name; el.title = p.name;
+      var pos = new kakao.maps.LatLng(p.y, p.x);
+      var ov = new kakao.maps.CustomOverlay({ position: pos, content: el, zIndex: 4 });
+      el.addEventListener('click', function () {
+        if (pop) pop.setMap(null);
+        var card = document.createElement('div'); card.className = 'pop-card'; card.style.setProperty('--c', s.color);
+        card.innerHTML = '<b>' + esc(p.name) + '</b>' + esc(s.label) + '에서 ' + p.distance + 'm<br>' + esc(p.address) + '<br><a href="' + esc(p.url) + '" target="_blank" rel="noopener">카카오맵에서 보기</a><button type="button" class="rv">로드뷰</button>';
+        card.querySelector('button.rv').addEventListener('click', function () { openRoadview(p.name, p.x, p.y); });
+        pop = new kakao.maps.CustomOverlay({ position: pos, content: card, yAnchor: 1.3, zIndex: 20 }); pop.setMap(map);
+      });
+      return ov;
+    });
+    groups[s.id] = { circle: circle, cen: cenOv, pins: pins, center: c, s: s };
+  });
+  function show(id) {
+    if (pop) { pop.setMap(null); pop = null; }
+    var b = new kakao.maps.LatLngBounds();
+    S.forEach(function (s) {
+      var g = groups[s.id], on = id === 'all' || id === s.id;
+      g.circle.setMap(on ? map : null); g.cen.setMap(on ? map : null); g.pins.forEach(function (p) { p.setMap(on ? map : null); });
+      if (on) { var r = 0.0048; b.extend(new kakao.maps.LatLng(s.center.y + r, s.center.x + r * 1.25)); b.extend(new kakao.maps.LatLng(s.center.y - r, s.center.x - r * 1.25)); }
+    });
+    map.setBounds(b, 20, 20, 20, 20);
+  }
+  var tabs = document.getElementById('tabs');
+  [['all', '세 곳 모두']].concat(S.map(function (s) { return [s.id, s.label]; })).forEach(function (t) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = t[1]; b.setAttribute('aria-pressed', t[0] === 'all');
+    b.addEventListener('click', function () { [].forEach.call(tabs.children, function (x) { x.setAttribute('aria-pressed', x === b); }); show(t[0]); });
+    tabs.appendChild(b);
+  });
+  show('all');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+{
+ "queriedAt": "2026-12-21T07:32:19.639Z",
+ "source": "Kakao Local keyword search (q=전통찻집, CE7, r=500) via k-skill-proxy, filtered by category_name 전통찻집",
+ "radius": 500,
+ "stations": [
+  {
+   "id": "yeouido",
+   "label": "여의도역",
+   "center": {
+    "name": "여의도역 5호선",
+    "address": "서울 영등포구 여의나루로 지하 40",
+    "x": 126.924397990207,
+    "y": 37.5217753947299
+   },
+   "count": 4,
+   "places": [
+    {
+     "name": "차향기",
+     "category": "음식점 > 카페 > 전통찻집",
+     "distance": 68,
+     "x": 126.924991155576,
+     "y": 37.5213721237516,
+     "address": "서울 영등포구 여의나루로 42",
+     "url": "http://place.map.kakao.com/24484049"
+    },
+    {
+     "name": "사랑방",
+     "category": "음식점 > 카페 > 전통찻집",
+     "distance": 192,
+     "x": 126.926574475482,
+     "y": 37.521765955821,
+     "address": "서울 영등포구 국제금융로6길 30",
+     "url": "http://place.map.kakao.com/8343896"
+    },
+    {
+     "name": "보이누리",
+     "category": "음식점 > 카페 > 전통찻집",
+     "distance": 198,
+     "x": 126.92663563302256,
+     "y": 37.52169301261389,
+     "address": "서울 영등포구 국제금융로6길 30",
+     "url": "http://place.map.kakao.com/26973074"
+    },
+    {
+     "name": "지유명차 여의도점",
+     "category": "음식점 > 카페 > 전통찻집",
+     "distance": 248,
+     "x": 126.9269148023,
+     "y": 37.5207822719756,
+     "address": "서울 영등포구 국제금융로6길 33",
+     "url": "http://place.map.kakao.com/1611344386"
+    }
+   ],
+   "crossCheck": {
+    "knownInNearest45": 3,
+    "missing": 0
+   }
+  },
+  {
+   "id": "hongdae",
+   "label": "홍대입구역",
+   "center": {
+    "name": "홍대입구역 2호선",
+    "address": "서울 마포구 양화로 지하 160",
+    "x": 126.923778562273,
+    "y": 37.5568707448873
+   },
+   "count": 3,
+   "places": [
+    {
+     "name": "두레차",
+     "category": "음식점 > 카페 > 전통찻집",
+     "distance": 226,
+     "x": 126.923993396563,
+     "y": 37.5548382332964,
+     "address": "서울 마포구 홍익로2길 27",
+     "url": "http://place.map.kakao.com/14707067"
+    },
+    {
+     "name": "호랑티티",
+     "category": "음식점 > 카페 > 전통찻집",
+     "distance": 251,
+     "x": 126.922249833871,
+     "y": 37.5587870698599,
+     "address": "서울 마포구 월드컵북로4길 61",
+     "url": "http://place.map.kakao.com/1681824603"
+    },
+    {
+     "name": "어차 연남점",
+     "category": "음식점 > 카페 > 전통찻집",
+     "distance": 298,
+     "x": 126.925279125105,
+     "y": 37.5592818711369,
+     "address": "서울 마포구 양화로23길 20",
+     "url": "http://place.map.kakao.com/1963539723"
+    }
+   ],
+   "crossCheck": {
+    "knownInNearest45": 0,
+    "missing": 0
+   }
+  },
+  {
+   "id": "gangnam",
+   "label": "강남역",
+   "center": {
+    "name": "강남역 2호선",
+    "address": "서울 강남구 강남대로 지하 396",
+    "x": 127.02800140627488,
+    "y": 37.49808633653005
+   },
+   "count": 1,
+   "places": [
+    {
+     "name": "수제전통차 예향",
+     "category": "음식점 > 카페 > 전통찻집",
+     "distance": 328,
+     "x": 127.031619337256,
+     "y": 37.4987656833544,
+     "address": "서울 강남구 테헤란로 124",
+     "url": "http://place.map.kakao.com/16301232"
+    }
+   ],
+   "crossCheck": {
+    "knownInNearest45": 0,
+    "missing": 0
+   }
+  }
+ ]
+}

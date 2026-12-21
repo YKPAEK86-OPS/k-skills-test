@@ -1,0 +1,106 @@
+{
+ "queriedAt": "2026-12-21T08:30:42.309Z",
+ "radius": 3000,
+ "cafes": {
+  "종로구": {
+   "total": 2936,
+   "pageable": 45
+  },
+  "중구": {
+   "total": 3325,
+   "pageable": 45
+  },
+  "용산구": {
+   "total": 1248,
+   "pageable": 45
+  },
+  "성동구": {
+   "total": 1821,
+   "pageable": 45
+  },
+  "광진구": {
+   "total": 1308,
+   "pageable": 45
+  },
+  "동대문구": {
+   "total": 1779,
+   "pageable": 45
+  },
+  "중랑구": {
+   "total": 832,
+   "pageable": 45
+  },
+  "성북구": {
+   "total": 1975,
+   "pageable": 45
+  },
+  "강북구": {
+   "total": 810,
+   "pageable": 45
+  },
+  "도봉구": {
+   "total": 680,
+   "pageable": 45
+  },
+  "노원구": {
+   "total": 869,
+   "pageable": 45
+  },
+  "은평구": {
+   "total": 913,
+   "pageable": 45
+  },
+  "서대문구": {
+   "total": 1919,
+   "pageable": 45
+  },
+  "마포구": {
+   "total": 2408,
+   "pageable": 45
+  },
+  "양천구": {
+   "total": 1283,
+   "pageable": 45
+  },
+  "강서구": {
+   "total": 1297,
+   "pageable": 45
+  },
+  "구로구": {
+   "total": 1573,
+   "pageable": 45
+  },
+  "금천구": {
+   "total": 772,
+   "pageable": 45
+  },
+  "영등포구": {
+   "total": 1659,
+   "pageable": 45
+  },
+  "동작구": {
+   "total": 1337,
+   "pageable": 45
+  },
+  "관악구": {
+   "total": 1188,
+   "pageable": 45
+  },
+  "서초구": {
+   "total": 1959,
+   "pageable": 45
+  },
+  "강남구": {
+   "total": 2555,
+   "pageable": 45
+  },
+  "송파구": {
+   "total": 1378,
+   "pageable": 45
+  },
+  "강동구": {
+   "total": 1364,
+   "pageable": 45
+  }
+ }
+}

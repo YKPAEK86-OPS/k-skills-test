@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>서울 전역 전통찻집 분포</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/webfontworld/gmarket/GmarketSans.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --ink: #15131a; --lilac: #ddd6ff; --white: #fff; --pink: #ff4f9a; --lime: #d2ff4d; --mute: #5d5870;
+    --bw: 2.5px; --shadow: 5px 5px 0 var(--ink);
+    --display: "GmarketSans", "Pretendard Variable", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--lilac); color: var(--ink); font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 40px 20px 80px; }
+  header { position: relative; }
+  header h1 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(28px, 4.6vw, 48px); letter-spacing: -0.045em; line-height: 1.18; max-width: 11em; }
+  header p { margin: 14px 0 0; color: var(--mute); max-width: 44em; font-size: 15px; font-weight: 500; }
+  .back { display: inline-block; margin-bottom: 16px; font-size: 13.5px; font-weight: 800; color: var(--ink); text-decoration: none; background: var(--white); border: var(--bw) solid var(--ink); border-radius: 999px; padding: 5px 12px; box-shadow: 2px 2px 0 var(--ink); }
+  .back:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+  .sticker { position: absolute; top: 18px; right: 4%; transform: rotate(8deg); background: var(--pink); color: #fff; border: var(--bw) solid var(--ink); border-radius: 999px; box-shadow: 4px 4px 0 var(--ink); font-family: var(--display); font-weight: 700; font-size: 22px; padding: 12px 20px 13px; text-align: center; line-height: 1.15; animation: stick .6s cubic-bezier(.3,1.6,.5,1) both; }
+  .sticker small { display: block; font-family: "Pretendard Variable", sans-serif; font-size: 12px; font-weight: 800; }
+  @keyframes stick { from { opacity: 0; transform: rotate(-14deg) scale(1.6); } to { opacity: 1; transform: rotate(8deg); } }
+
+  .summary { margin-top: 24px; padding: 16px 20px; background: var(--white); border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); font-size: 16px; line-height: 1.65; max-width: 52em; font-weight: 600; }
+  .summary b { background: var(--lime); padding: 0 4px; border-radius: 4px; }
+  .warn { margin-top: 18px; padding: 12px 16px; background: var(--lime); border: var(--bw) solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); font-size: 13.5px; font-weight: 700; max-width: 52em; transform: rotate(-.6deg); }
+  h2 { margin: 52px 0 14px; font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -0.04em; }
+  .sub { margin: -6px 0 14px; color: var(--mute); font-size: 13.5px; font-weight: 500; max-width: 52em; }
+
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 34px; }
+  .kpi { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 18px; padding: 0 0 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .kpi h3 { margin: 0; padding: 10px 20px; background: var(--c); color: #fff; font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: -0.03em; border-bottom: var(--bw) solid var(--ink); }
+  .kpi .num { margin: 14px 20px 0; font-family: var(--display); font-size: 58px; font-weight: 700; letter-spacing: -0.06em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .kpi .num small { font-size: 20px; margin-left: 3px; letter-spacing: -0.03em; }
+  .kpi .lbl { margin: 4px 20px 0; color: var(--mute); font-size: 13px; font-weight: 700; }
+  .kpi hr { border: 0; border-top: 2px dashed var(--ink); margin: 14px 20px; }
+  .kpi .row { margin: 4px 20px 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .kpi .row span { color: var(--mute); margin-right: 6px; font-weight: 700; }
+  .kpi .meta { margin: 10px 20px 0; font-size: 12px; color: var(--mute); font-weight: 500; }
+
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tabs button { all: unset; box-sizing: border-box; cursor: pointer; padding: 7px 15px; border-radius: 999px; background: var(--white); border: var(--bw) solid var(--ink); font-weight: 800; font-size: 14px; box-shadow: 2px 2px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
+  .tabs button:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+  .tabs button:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+  .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--lime); }
+  .tabs button:focus-visible, a:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+  #map { height: 480px; border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .pin { background: var(--c); color: #fff; font-weight: 800; font-size: 12.5px; padding: 5px 11px 6px; border-radius: 999px; border: var(--bw) solid var(--ink); box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; cursor: pointer; }
+  .pin:hover { transform: translate(-1px, -1px) rotate(-2deg); }
+  .center { padding: 5px 11px 6px; border-radius: 8px; background: var(--ink); color: var(--lime); font-family: var(--display); font-weight: 700; font-size: 13px; border: var(--bw) solid var(--ink); white-space: nowrap; }
+  .pop-card { background: #fff; border: var(--bw) solid var(--ink); border-radius: 14px; padding: 10px 14px; box-shadow: 4px 4px 0 var(--ink); font-size: 13px; font-weight: 600; min-width: 190px; border-left: 10px solid var(--c); }
+  .pop-card b { display: block; font-size: 15px; font-family: var(--display); }
+  .pop-card a { color: var(--ink); font-weight: 800; background: var(--lime); padding: 1px 6px; border-radius: 4px; text-decoration: none; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .card { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 18px; padding: 18px 18px 14px; box-shadow: var(--shadow); }
+  .card h3 { margin: 0 0 2px; font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: -0.03em; }
+  .card p { margin: 0 0 10px; font-size: 12.5px; color: var(--mute); font-weight: 600; }
+  .chartbox { position: relative; height: 230px; }
+  .card.wide { grid-column: 1 / -1; }
+
+  .tablewrap { overflow-x: auto; border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); background: var(--white); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-weight: 600; }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 2px solid var(--ink); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { background: var(--lime); font-size: 13px; font-weight: 800; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td a { color: var(--ink); font-weight: 800; background: var(--lilac); padding: 1px 8px; border-radius: 6px; border: 2px solid var(--ink); text-decoration: none; }
+  td a:hover { background: var(--lime); }
+  button.rv { font: inherit; font-weight: 800; color: var(--ink); background: var(--lime); padding: 1px 8px; border-radius: 6px; border: 2px solid var(--ink); cursor: pointer; }
+  button.rv:hover { background: var(--lilac); }
+  .pop-card button.rv { margin-left: 6px; }
+  #rvModal { position: fixed; inset: 0; background: #15131acc; display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
+  #rvModal.on { display: flex; }
+  .rvbox { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); width: min(960px, 100%); padding: 14px; }
+  .rvhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: 800; }
+  #rvView { position: relative; height: min(60vh, 520px); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: #eceef4; }
+  #rvMsg { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-weight: 800; text-align: center; padding: 20px; }
+  .notes { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); padding: 20px 24px 20px 42px; font-size: 14px; font-weight: 500; color: #2c2838; }
+  .notes li { margin: 7px 0; }
+  .err { padding: 16px; background: var(--white); border: var(--bw) solid var(--ink); border-radius: 12px; font-weight: 800; }
+  @media (max-width: 860px) { .kpis, .grid { grid-template-columns: 1fr; } #map { height: 380px; } .sticker { position: static; display: inline-block; margin-top: 14px; transform: rotate(-3deg); } }
+  @media (prefers-reduced-motion: reduce) { .sticker { animation: none; } .tabs button, .back, .pin { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="tea-compare.html">← 여의도·홍대·강남 비교 보기</a>
+    <h1>서울 전역<br>전통찻집 분포</h1>
+    <p>카카오가 "전통찻집"으로 분류한 카페를 서울 25개 자치구에서 모아, 구별 수와 위치를 보여줘요. 지도에서 찻집을 눌러 로드뷰도 볼 수 있어요.</p>
+    <div class="sticker" id="sticker" aria-hidden="true"></div>
+    <div class="summary" id="summary">자료를 불러오고 있어요</div>
+    <div class="warn">자치구 중심에서 반경 5km를 검색한 결과를 구 주소로 나눠 센 값이에요. 검색 한도 때문에 찻집이 몰린 곳은 일부 빠졌을 수 있어서, 실제보다 적을 수 있는 최소 값이에요.</div>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="상위 자치구 요약"></section>
+
+  <h2>지도로 보기</h2>
+  <p class="sub">전통찻집으로 조회된 곳을 모두 찍었어요. 구 이름 버튼을 누르면 그 구로 확대하고 상호명이 보여요.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="지도에서 볼 자치구"></div>
+  <div id="map" role="application" aria-label="서울 전통찻집 지도"></div>
+
+  <h2>차트로 비교</h2>
+  <div class="grid">
+    <div class="card"><h3>자치구별 비율 (상위 8곳 + 나머지)</h3><p>서울 전체 전통찻집 중 각 구가 차지하는 몫</p><div class="chartbox" style="height:300px"><canvas id="c1"></canvas></div></div>
+    <div class="card"><h3>자치구별 전통찻집 수</h3><p>많은 순서. 0곳인 구는 빼지 않고 모두 보여요</p><div class="chartbox" style="height:300px"><canvas id="c2"></canvas></div></div>
+  </div>
+
+  <h2>새로 개업할 만한 후보 지역</h2>
+  <p class="sub">수요는 많은데 전통찻집은 적은 구를 점수로 골랐어요. 점수는 "카페가 많고 유동인구가 많을수록"(수요) 50점, "카페 1,000곳당 전통찻집이 적을수록"(경쟁) 50점을 합친 상대 순위예요. 매출·임대료는 반영하지 못했으니 후보를 좁히는 용도로만 봐 주세요.</p>
+  <section class="kpis" id="recs" aria-label="추천 후보 상위 5곳"></section>
+  <div id="recTable"></div>
+
+  <h2>조회된 전통찻집 목록</h2>
+  <div id="listBox"></div>
+
+  <h2>자료와 한계</h2>
+  <ul class="notes" id="notes"></ul>
+</div>
+
+<div id="rvModal" role="dialog" aria-modal="true" aria-label="로드뷰">
+  <div class="rvbox"><div class="rvhead"><span id="rvTitle"></span><button type="button" class="rv" id="rvClose">닫기</button></div>
+  <div id="rvView"><div id="rvMsg"></div></div></div>
+</div>
+
+<script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=5475ff685871d49a9b7379fc8a61b1ec"></script>
+<script>
+var PALETTE = ['#3d5afe', '#ff4f9a', '#12b886', '#f08c00', '#7048e8', '#e03131', '#1098ad', '#5c940d'];
+function man(n) { n = Number(n); return n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, '') + '만' : n.toLocaleString('ko-KR'); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function getJson(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); }).then(function (t) { return JSON.parse(t.replace(/^\uFEFF/, '')); }); }
+
+Promise.all([getJson('cafe-data/tea-seoul.json'), getJson('cafe-data/cafe-total-seoul.json'), getJson('cafe-data/foot-seoul.json')]).then(function (rr) {
+  var meta = rr[0], S = meta.stations; meta.cafeMeta = rr[1]; meta.foot = rr[2];
+  S.forEach(function (s) { var sp = rr[2].spots[s.id] || []; s.footSpots = sp; s.foot = sp.length ? sp.reduce(function (a, x) { return a + (x.min + x.max) / 2; }, 0) : null; });
+  S.forEach(function (s) { s.cafes = rr[1].cafes[s.id] ? rr[1].cafes[s.id].total : null; });
+  S.forEach(function (s, i) { s.color = PALETTE[i % PALETTE.length]; });
+  render(meta, S);
+}).catch(function (e) {
+  document.getElementById('summary').outerHTML = '<div class="err">자료를 읽지 못했어요 (' + esc(e.message) + '). http://localhost:5500 으로 열었는지 확인해 주세요.</div>';
+});
+
+function render(meta, S) {
+  var top = S.slice().sort(function (a, b) { return b.count - a.count; });
+  var total = meta.total, zero = S.filter(function (s) { return s.count === 0; }).length;
+  document.getElementById('summary').innerHTML =
+    '서울에서 전통찻집은 모두 <b>' + total + '곳</b> 조회됐어요. 많은 순서로 <b>' + top[0].label + ' ' + top[0].count + '곳</b>, <b>' + top[1].label + ' ' + top[1].count + '곳</b>, <b>' + top[2].label + ' ' + top[2].count + '곳</b>이에요. ' +
+    '세 구를 합치면 전체의 ' + Math.round((top[0].count + top[1].count + top[2].count) / total * 100) + '%예요.' + (zero ? ' 조회된 곳이 없는 구는 ' + zero + '개예요.' : '');
+
+  document.getElementById('kpis').innerHTML = top.slice(0, 3).map(function (s, i) {
+    var near = s.places.length ? s.places[0] : null;
+    return '<article class="kpi" style="--c:' + s.color + '"><h3>' + (i + 1) + '위 ' + esc(s.label) + '</h3>' +
+      '<div class="num">' + s.count + '<small>곳</small></div><div class="lbl">전통찻집 (서울 전체의 ' + Math.round(s.count / total * 100) + '%)</div><hr>' +
+      '<div class="row"><span>구 중심에서 가장 가까운 곳</span>' + (near ? esc(near.name) + ' ' + near.distance + 'm' : '없음') + '</div></article>';
+  }).join('');
+
+  document.getElementById('listBox').innerHTML = '<div class="tablewrap"><table><thead><tr><th>자치구</th><th>상호명</th><th>구 중심에서</th><th>주소</th><th>카카오맵</th><th>로드뷰</th></tr></thead><tbody>' +
+    top.filter(function (s) { return s.count; }).map(function (s) {
+      return s.places.map(function (p, i) {
+        return '<tr><td><b style="color:' + s.color + '">' + (i === 0 ? esc(s.label) + ' (' + s.count + ')' : '') + '</b></td><td>' + esc(p.name) + '</td><td class="n">' + p.distance + 'm</td><td>' + esc(p.address) + '</td><td><a href="' + esc(p.url) + '" target="_blank" rel="noopener">보기</a></td><td><button type="button" class="rv" data-x="' + p.x + '" data-y="' + p.y + '" data-name="' + esc(p.name) + '">로드뷰</button></td></tr>';
+      }).join('');
+    }).join('') + '</tbody></table></div>';
+
+  document.getElementById('notes').innerHTML =
+    '<li><b>전통찻집 기준</b>: 카카오 장소 분류가 "음식점 &gt; 카페 &gt; 전통찻집"인 곳만 셌어요. 분류가 다른 찻집은 빠졌어요.</li>' +
+    '<li><b>조회 방법</b>: 25개 자치구 중심에서 반경 5km로 "전통찻집"·"전통차"를 검색하고(조회마다 최대 45곳), 중복을 없앤 뒤 주소의 구 이름으로 나눠 셌어요. 총 ' + meta.apiCalls + '번 조회했어요.</li>' +
+    '<li><b>빠졌을 수 있는 곳</b>: 조회 한도 때문에 찻집이 많은 도심(종로·중구 일대)은 일부 빠졌을 수 있어요. 구별 순위는 참고용으로 봐 주세요.</li>' +
+    '<li>매출·방문객·혼잡도는 이번 서울 전역 조회에 넣지 않았어요. 조회 시각 ' + esc(meta.queriedAt.slice(0, 16).replace('T', ' ')) + ' (UTC).</li>';
+
+  recommend(meta, S);
+  document.getElementById('sticker').innerHTML = '서울 전역<br>' + total + '곳<small>전통찻집</small>';
+  drawCharts(top, total); drawMap(S);
+}
+
+function recommend(meta, S) {
+  var R = S.filter(function (s) { return s.cafes; });
+  function pr(key, inv) { var v = R.map(function (s) { return s[key]; }).sort(function (a, b) { return a - b; }); R.forEach(function (s) { var p = v.indexOf(s[key]) / (v.length - 1); s['p_' + key] = inv ? 1 - p : p; }); }
+  R.forEach(function (s) { s.per1000 = s.count / s.cafes * 1000; });
+  pr('cafes', false); pr('per1000', true);
+  var F = R.filter(function (s) { return s.foot != null; }), fv = F.map(function (s) { return s.foot; }).sort(function (a, b) { return a - b; });
+  R.forEach(function (s) { s.p_foot = s.foot == null ? null : fv.indexOf(s.foot) / (fv.length - 1); s.demand = s.p_foot == null ? s.p_cafes : (s.p_cafes + s.p_foot) / 2; });
+  R.forEach(function (s) { s.score = Math.round((s.demand * 0.5 + s.p_per1000 * 0.5) * 100); });
+  R.sort(function (a, b) { return b.score - a.score; });
+  S.forEach(function (s) { s.rank = R.indexOf(s) + 1; });
+  function why(s) {
+    var t = s.count === 0 ? '전통찻집이 한 곳도 없고' : '전통찻집이 ' + s.count + '곳뿐이고';
+    return t + ' 카페는 약 ' + s.cafes.toLocaleString('ko-KR') + '곳' + (s.foot != null ? ', 주요 상권 유동인구는 약 ' + man(s.foot) + '명이에요.' : '이에요.');
+  }
+  document.getElementById('recs').innerHTML = R.slice(0, 3).map(function (s, i) {
+    return '<article class="kpi" style="--c:' + s.color + '"><h3>추천 ' + (i + 1) + ' · ' + esc(s.label) + '</h3><div class="num">' + s.score + '<small>점</small></div><div class="lbl">카페 1,000곳당 전통찻집 ' + s.per1000.toFixed(1) + '곳</div><hr><div class="row">' + esc(why(s)) + '</div></article>';
+  }).join('');
+  document.getElementById('recTable').innerHTML = '<div class="tablewrap"><table><thead><tr><th>순위</th><th>자치구</th><th>점수</th><th>카페 수(반경 3km)</th><th>주요 상권 유동인구</th><th>전통찻집 수</th><th>카페 1,000곳당 전통찻집</th><th>판단</th></tr></thead><tbody>' +
+    R.map(function (s, i) {
+      var note = i < 5 ? (s.foot == null ? '후보로 검토 (유동인구 자료 없음)' : '후보로 검토') : (s.per1000 >= 8 ? '이미 찻집이 많아 경쟁 큼' : (s.demand < 0.3 ? '수요(카페·유동인구)가 작은 편' : '보통'));
+      return '<tr><td class="n">' + (i + 1) + '</td><td><b style="color:' + s.color + '">' + esc(s.label) + '</b></td><td class="n">' + s.score + '</td><td class="n">' + s.cafes.toLocaleString('ko-KR') + '</td><td class="n">' + (s.foot != null ? man(s.foot) + '명' : '자료 없음') + '</td><td class="n">' + s.count + '</td><td class="n">' + s.per1000.toFixed(1) + '</td><td>' + note + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  document.getElementById('notes').insertAdjacentHTML('beforeend', '<li><b>후보 점수</b>: 수요(카페 수와 유동인구의 평균 순위)와 경쟁(전통찻집 밀도)을 절반씩 합쳤어요. 카페 수는 구 중심 반경 3km 안의 카페(카카오 CE7) 총 개수라 구 경계와 맞지 않고 이웃 구와 겹쳐요. 전통찻집 수는 구 주소로 센 값이에요. 두 값의 기준이 달라 구 사이 상대 비교용으로만 쓰세요. 임대료·실제 매출은 반영하지 않았어요.</li><li><b>유동인구</b>: 서울 실시간 도시데이터(통신 신호 추계)에서 구 안의 주요 상권·역세권 핫스팟 추정 인구(최소~최대의 중간값)를 합친 값이에요. 조회 한 시점(월요일 오후 5시 무렵)의 값이고, 핫스팟이 없는 중랑구·노원구는 \'자료 없음\'이에요. 공원은 뺐고, 같은 구라도 지원 핫스팟 수가 달라 구 사이 비교는 거칠어요.</li>');
+}
+
+function drawCharts(top, total) {
+  Chart.defaults.font.family = '"Pretendard Variable", Pretendard, sans-serif'; Chart.defaults.font.size = 12; Chart.defaults.font.weight = 700; Chart.defaults.color = '#15131a'; Chart.defaults.borderColor = '#15131a33';
+  var head = top.slice(0, 8), rest = top.slice(8).reduce(function (a, s) { return a + s.count; }, 0);
+  var labels = head.map(function (s) { return s.label; }).concat(['나머지 ' + (top.length - 8) + '개 구']);
+  var data = head.map(function (s) { return s.count; }).concat([rest]);
+  var colors = head.map(function (s) { return s.color; }).concat(['#c9c5d6']);
+  function pct(v) { return total ? Math.round(v / total * 100) : 0; }
+  new Chart(document.getElementById('c1'), { type: 'pie',
+    data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderColor: '#15131a', borderWidth: 2.5 }] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'right', labels: { generateLabels: function (ch) { return ch.data.labels.map(function (l, i) { var v = ch.data.datasets[0].data[i]; return { text: l + ' ' + v + '곳 (' + pct(v) + '%)', fillStyle: colors[i], strokeStyle: '#15131a', lineWidth: 2, index: i }; }); } } },
+        tooltip: { callbacks: { label: function (c) { return c.label + ' ' + c.raw + '곳 (' + pct(c.raw) + '%)'; } } } } } });
+  new Chart(document.getElementById('c2'), { type: 'bar',
+    data: { labels: top.map(function (s) { return s.label; }), datasets: [{ data: top.map(function (s) { return s.count; }), backgroundColor: top.map(function (s) { return s.color; }), borderColor: '#15131a', borderWidth: 2, borderRadius: 6 }] },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return c.raw + '곳'; } } } },
+      scales: { x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#15131a22' } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } } } });
+}
+
+var rvObj = null, rvClient = null;
+function openRoadview(name, x, y) {
+  var modal = document.getElementById('rvModal'), box = document.getElementById('rvView'), msg = document.getElementById('rvMsg');
+  document.getElementById('rvTitle').textContent = name + ' 로드뷰';
+  modal.classList.add('on'); msg.style.display = 'none';
+  var pos = new kakao.maps.LatLng(y, x);
+  if (!rvObj) { rvObj = new kakao.maps.Roadview(box); rvClient = new kakao.maps.RoadviewClient(); }
+  rvClient.getNearestPanoId(pos, 60, function (id) {
+    if (id == null) { msg.textContent = '이 위치 근처(60m)에는 로드뷰가 없어요.'; msg.style.display = 'flex'; return; }
+    rvObj.setPanoId(id, pos);
+    setTimeout(function () { rvObj.relayout(); }, 50);
+  });
+}
+document.getElementById('rvClose').addEventListener('click', function () { document.getElementById('rvModal').classList.remove('on'); });
+document.getElementById('rvModal').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.getElementById('rvModal').classList.remove('on'); });
+document.getElementById('listBox').addEventListener('click', function (e) {
+  var b = e.target.closest('button.rv'); if (b) openRoadview(b.dataset.name, +b.dataset.x, +b.dataset.y);
+});
+
+function drawMap(S) {
+  var map = new kakao.maps.Map(document.getElementById('map'), { center: new kakao.maps.LatLng(37.5665, 126.978), level: 9 });
+  var pop = null, groups = {};
+  S.forEach(function (s) {
+    var c = new kakao.maps.LatLng(s.center.y, s.center.x);
+    var cen = document.createElement('div'); cen.className = 'center'; cen.textContent = (s.rank && s.rank <= 5 ? '★ ' : '') + s.label + ' ' + s.count;
+    var cenOv = new kakao.maps.CustomOverlay({ position: c, content: cen, yAnchor: 1.4, zIndex: 3 });
+    var els = [];
+    var pins = s.places.map(function (p, i) {
+      var el = document.createElement('div'); el.className = 'pin'; el.style.setProperty('--c', s.color); el.title = p.name; el.textContent = '•'; el.style.padding = '2px 8px'; els.push([el, p.name]);
+      var pos = new kakao.maps.LatLng(p.y, p.x);
+      var ov = new kakao.maps.CustomOverlay({ position: pos, content: el, zIndex: 4 });
+      el.addEventListener('click', function () {
+        if (pop) pop.setMap(null);
+        var card = document.createElement('div'); card.className = 'pop-card'; card.style.setProperty('--c', s.color);
+        card.innerHTML = '<b>' + esc(p.name) + '</b>' + esc(s.label) + '<br>' + esc(p.address) + '<br><a href="' + esc(p.url) + '" target="_blank" rel="noopener">카카오맵에서 보기</a><button type="button" class="rv">로드뷰</button>';
+        card.querySelector('button.rv').addEventListener('click', function () { openRoadview(p.name, p.x, p.y); });
+        pop = new kakao.maps.CustomOverlay({ position: pos, content: card, yAnchor: 1.3, zIndex: 20 }); pop.setMap(map);
+      });
+      return ov;
+    });
+    groups[s.id] = { cen: cenOv, pins: pins, els: els, s: s };
+  });
+  function show(id) {
+    if (pop) { pop.setMap(null); pop = null; }
+    var b = new kakao.maps.LatLngBounds(), single = id !== 'all';
+    S.forEach(function (s) {
+      var g = groups[s.id], on = !single || id === s.id;
+      g.cen.setMap(on ? map : null); g.pins.forEach(function (p) { p.setMap(on ? map : null); });
+      g.els.forEach(function (e) { e[0].textContent = single ? e[1] : '•'; e[0].style.padding = single ? '' : '2px 8px'; });
+      if (on) { var r = single ? 0.02 : 0.025; b.extend(new kakao.maps.LatLng(s.center.y + r, s.center.x + r * 1.25)); b.extend(new kakao.maps.LatLng(s.center.y - r, s.center.x - r * 1.25)); }
+    });
+    map.setBounds(b, 20, 20, 20, 20);
+  }
+  var tabs = document.getElementById('tabs');
+  [['all', '서울 전체']].concat(S.map(function (s) { return [s.id, s.label]; })).forEach(function (t) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = t[1]; b.setAttribute('aria-pressed', t[0] === 'all');
+    b.addEventListener('click', function () { [].forEach.call(tabs.children, function (x) { x.setAttribute('aria-pressed', x === b); }); show(t[0]); });
+    tabs.appendChild(b);
+  });
+  show('all');
+}
+</script>
+</body>
+</html>
